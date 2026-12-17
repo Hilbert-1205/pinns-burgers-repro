@@ -1,0 +1,32 @@
+{
+  "mode": "inverse",
+  "seed": 1234,
+  "steps": 0,
+  "lbfgs_steps": 20000,
+  "sampling": "legacy",
+  "init": "xavier_uniform",
+  "learning_rate": 0.001,
+  "relative_l2_error": 0.0014627999626100063,
+  "max_abs_error": 0.01593923568725586,
+  "mae": 0.0005299089825712144,
+  "elapsed_seconds": 26.779512643814087,
+  "lbfgs_n_iter": 1013.0,
+  "lbfgs_func_evals": 1080.0,
+  "data_path": "D:\\\u6570\u5b66\u8bb2\u4e49\\solve-dp\\pinns-repro\\upstream\\pinns-torch\\data\\burgers_shock.mat",
+  "data_sha256": "f4d11e6798b8d29b6829984952b04adcc470d9bf70dd7e56c7985cd8e316c4bf",
+  "torch_version": "2.5.1+cu121",
+  "device": "cuda",
+  "init_checkpoint": "runs\\burgers_inverse\\checkpoints\\last.ckpt",
+  "x_range": [
+    -1.0,
+    1.0
+  ],
+  "t_range": [
+    0.0,
+    0.99
+  ],
+  "lambda1": 0.9992702007293701,
+  "lambda2": 0.0031858752481639385,
+  "true_lambda1": 1.0,
+  "true_lambda2": 0.003183098861837907
+}

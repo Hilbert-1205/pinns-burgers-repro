@@ -1,0 +1,48 @@
+{
+  "run_dir": "D:\\数学讲义\\solve-dp\\pinns-repro\\runs\\burgers_inverse",
+  "results_dir": "D:\\数学讲义\\solve-dp\\pinns-repro\\results\\burgers_inverse",
+  "mode": "inverse",
+  "data_path": "D:\\数学讲义\\solve-dp\\pinns-repro\\upstream\\pinns-torch\\data\\burgers_shock.mat",
+  "data_sha256": "f4d11e6798b8d29b6829984952b04adcc470d9bf70dd7e56c7985cd8e316c4bf",
+  "shape": [
+    256,
+    100
+  ],
+  "relative_l2_error": 0.010042926996547375,
+  "max_abs_error": 0.10888917764299999,
+  "mae": 0.0030838418940551684,
+  "training_elapsed_seconds": 191.65914130210876,
+  "hyperparameters": {
+    "seed": 1234,
+    "N_f": null,
+    "N0": null,
+    "N_b": null,
+    "N_u": 2000,
+    "max_epochs": 40000,
+    "layers": [
+      2,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      1
+    ],
+    "loss_fn": "mse",
+    "cudagraph_compile": true
+  },
+  "val_error_u": 0.010042927227914333,
+  "val_loss": 3.806577660725452e-05,
+  "recovered_lambda1": 0.99627685546875,
+  "recovered_lambda2": 0.0037380669166032074,
+  "recovered_log_lambda2": -5.589186668395996,
+  "true_lambda1": 1.0,
+  "true_lambda2": 0.003183098861837907,
+  "lambda1_abs_error": 0.00372314453125,
+  "lambda2_abs_error": 0.0005549680547653002,
+  "lambda1_rel_error": 0.00372314453125,
+  "lambda2_rel_error": 0.1743483563827685
+}

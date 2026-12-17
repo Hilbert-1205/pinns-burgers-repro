@@ -1,0 +1,7 @@
+- +save_pred=true
+- seed=1234
+- callbacks.rich_progress_bar=null
+- trainer.enable_progress_bar=false
+- trainer.max_epochs=30000
+- trainer.accelerator=gpu
+- trainer.devices=[0]

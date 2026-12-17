@@ -1,0 +1,39 @@
+{
+  "run_dir": "D:\\数学讲义\\solve-dp\\pinns-repro\\runs\\burgers_forward",
+  "results_dir": "D:\\数学讲义\\solve-dp\\pinns-repro\\results\\burgers_forward",
+  "mode": "forward",
+  "data_path": "D:\\数学讲义\\solve-dp\\pinns-repro\\upstream\\pinns-torch\\data\\burgers_shock.mat",
+  "data_sha256": "f4d11e6798b8d29b6829984952b04adcc470d9bf70dd7e56c7985cd8e316c4bf",
+  "shape": [
+    256,
+    100
+  ],
+  "relative_l2_error": 0.025351315199721617,
+  "max_abs_error": 0.2858230825768837,
+  "mae": 0.0028404388207380797,
+  "training_elapsed_seconds": 249.50889039039612,
+  "hyperparameters": {
+    "seed": 1234,
+    "N_f": 10000,
+    "N0": 50,
+    "N_b": 50,
+    "N_u": null,
+    "max_epochs": 30000,
+    "layers": [
+      2,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      1
+    ],
+    "loss_fn": "mse",
+    "cudagraph_compile": true
+  },
+  "val_error_u": 0.02535131387412548,
+  "val_loss": 0.00024255771131720394
+}

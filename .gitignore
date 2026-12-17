@@ -1,0 +1,20 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.pre-commit-cache/
+
+# Downloaded data, checkpoints and Hydra run directories
+upstream/pinns-torch/data/
+upstream/pinns-torch/outputs/
+upstream/pinns-torch/logs/
+runs/
+*.ckpt
+*.pkl
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

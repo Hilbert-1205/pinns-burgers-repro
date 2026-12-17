@@ -1,0 +1,12 @@
+{
+  "result_dir": "D:\\\u6570\u5b66\u8bb2\u4e49\\solve-dp\\pinns-repro\\results\\burgers_forward_lbfgs",
+  "mode": "forward",
+  "relative_l2_error": 0.001552076544612646,
+  "max_abs_error": 0.013459444046020508,
+  "mae": 0.0004754137189593166,
+  "steps": 0,
+  "lbfgs_steps": 20000,
+  "elapsed_seconds": 69.03694152832031,
+  "init_checkpoint": null,
+  "seed": 1234
+}

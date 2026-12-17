@@ -1,0 +1,18 @@
+{
+  "result_dir": "D:\\\u6570\u5b66\u8bb2\u4e49\\solve-dp\\pinns-repro\\results\\burgers_inverse_lbfgs",
+  "mode": "inverse",
+  "relative_l2_error": 0.0014627999626100063,
+  "max_abs_error": 0.01593923568725586,
+  "mae": 0.0005299089825712144,
+  "steps": 0,
+  "lbfgs_steps": 20000,
+  "elapsed_seconds": 26.779512643814087,
+  "init_checkpoint": "runs\\burgers_inverse\\checkpoints\\last.ckpt",
+  "seed": 1234,
+  "lambda1": 0.9992702007293701,
+  "lambda2": 0.0031858752481639385,
+  "true_lambda1": 1.0,
+  "true_lambda2": 0.003183098861837907,
+  "lambda1_rel_error": 0.0007297992706298828,
+  "lambda2_rel_error": 0.0008722274885387408
+}
