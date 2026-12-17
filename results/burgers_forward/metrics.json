@@ -1,8 +1,8 @@
 {
-  "run_dir": "D:\\数学讲义\\solve-dp\\pinns-repro\\runs\\burgers_forward",
-  "results_dir": "D:\\数学讲义\\solve-dp\\pinns-repro\\results\\burgers_forward",
+  "run_dir": "runs/burgers_forward",
+  "results_dir": "results/burgers_forward",
   "mode": "forward",
-  "data_path": "D:\\数学讲义\\solve-dp\\pinns-repro\\upstream\\pinns-torch\\data\\burgers_shock.mat",
+  "data_path": "upstream/pinns-torch/data/burgers_shock.mat",
   "data_sha256": "f4d11e6798b8d29b6829984952b04adcc470d9bf70dd7e56c7985cd8e316c4bf",
   "shape": [
     256,

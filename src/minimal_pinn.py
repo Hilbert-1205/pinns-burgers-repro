@@ -37,6 +37,19 @@ DEFAULT_OUTPUT = ROOT / "results" / "minimal_burgers"
 LIN, LOUT = 32.0, 1.0
 
 
+def display_path(path: Path | None) -> str | None:
+    """Return a repository-relative path when possible."""
+    if path is None:
+        return None
+    p = Path(path)
+    if p.is_absolute():
+        try:
+            return p.resolve().relative_to(ROOT).as_posix()
+        except ValueError:
+            return p.as_posix()
+    return p.as_posix()
+
+
 def pde_fn(*args, **kwargs):  # noqa: ANN002, ANN003
     """Placeholder used only to unpickle upstream Lightning checkpoints.
 
@@ -555,11 +568,11 @@ def main() -> int:
         "lbfgs_n_iter": lbfgs_info.get("n_iter"),
         "lbfgs_func_evals": lbfgs_info.get("func_evals"),
         **scipy_info,
-        "data_path": str(args.data),
+        "data_path": display_path(args.data),
         "data_sha256": sha256(args.data),
         "torch_version": torch.__version__,
         "device": str(device),
-        "init_checkpoint": str(args.init_checkpoint) if args.init_checkpoint else None,
+        "init_checkpoint": display_path(args.init_checkpoint),
         "x_range": [float(x.min()), float(x.max())],
         "t_range": [float(t.min()), float(t.max())],
         "lambda1": float(l1.detach().cpu()) if args.mode == "inverse" else 1.0,
@@ -577,11 +590,15 @@ def main() -> int:
         x=x, t=t, exact=exact, pred=pred.astype(np.float32),
     )
     np.savez_compressed(args.output / "training_points.npz", **train_points)
+    saved_args = vars(args).copy()
+    for key in ("data", "output", "init_checkpoint"):
+        if saved_args.get(key) is not None:
+            saved_args[key] = display_path(saved_args[key])
     torch.save(
         {
             "state_dict": model.state_dict(),
             "extra_variables": ({"l1": l1.detach().cpu(), "l2": l2.detach().cpu()}),
-            "args": vars(args),
+            "args": saved_args,
         },
         args.output / "model.pt",
     )

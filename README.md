@@ -140,6 +140,8 @@ Adam、Torch L-BFGS 和 SciPy L-BFGS-B 选项。报告里记录了最终使用�
   `f4d11e6798b8d29b6829984952b04adcc470d9bf70dd7e56c7985cd8e316c4bf`）。
 - 本仓库在 Windows 11、Python 3.11.9、PyTorch 2.5.1+cu121、
   RTX 4070 Laptop 8 GB 上运行。
+- 结果 JSON、评估文件和模型元数据中的路径均以仓库根目录为基准保存，
+  不写入本机绝对路径；运行脚本也会继续使用相对路径。
 
 ## 引用与许可
 

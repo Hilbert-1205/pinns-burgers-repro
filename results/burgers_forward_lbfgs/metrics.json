@@ -12,7 +12,7 @@
   "elapsed_seconds": 69.03694152832031,
   "lbfgs_n_iter": 2444.0,
   "lbfgs_func_evals": 2665.0,
-  "data_path": "D:\\\u6570\u5b66\u8bb2\u4e49\\solve-dp\\pinns-repro\\upstream\\pinns-torch\\data\\burgers_shock.mat",
+  "data_path": "upstream/pinns-torch/data/burgers_shock.mat",
   "data_sha256": "f4d11e6798b8d29b6829984952b04adcc470d9bf70dd7e56c7985cd8e316c4bf",
   "torch_version": "2.5.1+cu121",
   "device": "cuda",

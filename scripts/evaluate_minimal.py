@@ -23,6 +23,16 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = ROOT / "upstream" / "pinns-torch" / "data" / "burgers_shock.mat"
 
 
+def display_path(path: Path) -> str:
+    p = Path(path)
+    if p.is_absolute():
+        try:
+            return p.resolve().relative_to(ROOT).as_posix()
+        except ValueError:
+            return p.as_posix()
+    return p.as_posix()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--result-dir", type=Path, required=True)
@@ -38,7 +48,7 @@ def main() -> int:
     pred = arrays["pred"]
 
     summary = {
-        "result_dir": str(result_dir),
+        "result_dir": display_path(result_dir),
         "mode": args.mode,
         "relative_l2_error": float(np.linalg.norm(pred - exact) / np.linalg.norm(exact)),
         "max_abs_error": float(np.max(np.abs(pred - exact))),

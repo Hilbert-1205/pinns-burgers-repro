@@ -33,6 +33,17 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = ROOT / "upstream" / "pinns-torch" / "data" / "burgers_shock.mat"
 
 
+def display_path(path: Path) -> str:
+    """Return a path relative to the repository root when possible."""
+    p = Path(path)
+    if p.is_absolute():
+        try:
+            return p.resolve().relative_to(ROOT).as_posix()
+        except ValueError:
+            return p.as_posix()
+    return p.as_posix()
+
+
 def pde_fn(*args, **kwargs):  # noqa: ANN002, ANN003
     """Placeholder so Lightning checkpoints that persisted ``__main__.pde_fn`` can be loaded."""
     raise RuntimeError("Placeholder function; never called.")
@@ -233,10 +244,10 @@ def main() -> int:
     rows = load_metrics_csv(run_dir)
     extras = extract_extra_variables(run_dir) if args.mode == "inverse" else {}
     metrics: dict[str, Any] = {
-        "run_dir": str(run_dir),
-        "results_dir": str(results_dir),
+        "run_dir": display_path(run_dir),
+        "results_dir": display_path(results_dir),
         "mode": args.mode,
-        "data_path": str(args.data),
+        "data_path": display_path(args.data),
         "data_sha256": sha256(args.data),
         "shape": list(exact.shape),
         "relative_l2_error": float(np.linalg.norm(pred - exact) / np.linalg.norm(exact)),
